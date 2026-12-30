@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
 import WorldMapHubs from '@/components/WorldMapHubs';
@@ -83,7 +84,15 @@ export default function ContactPage() {
 
             {/* Right Floating Pure White Form Card */}
             <div className="lg:col-span-6 lg:pl-10">
-              <ContactForm />
+              <Suspense
+                fallback={
+                  <div className="rounded-3xl bg-white p-8 text-center text-sm font-semibold text-[#012255] shadow-2xl">
+                    Loading quote request form…
+                  </div>
+                }
+              >
+                <ContactForm />
+              </Suspense>
             </div>
           </div>
 

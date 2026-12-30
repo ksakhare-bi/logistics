@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
   Search,
@@ -12,6 +13,8 @@ import {
   Package,
   FileCheck2,
   ArrowRight,
+  Headphones,
+  X,
 } from 'lucide-react';
 import { TRACKING_RECORDS, type TrackingRecord } from '@/data/logistics-data';
 
@@ -93,8 +96,21 @@ export default function TrackingPageClient() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Enter waybill or container ID (e.g. MVX-904821)"
-                className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] py-3.5 pl-12 pr-4 text-sm font-semibold text-[#012255] outline-none transition focus:border-[#7B61FF] focus:bg-white focus:ring-4 focus:ring-[#7B61FF]/15"
+                className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] py-3.5 pl-12 pr-10 text-sm font-semibold text-[#012255] outline-none transition focus:border-[#7B61FF] focus:bg-white focus:ring-4 focus:ring-[#7B61FF]/15"
               />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery('');
+                    setError('');
+                  }}
+                  aria-label="Clear tracking search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 transition hover:bg-slate-200/70 hover:text-[#012255] cursor-pointer"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
             </div>
             <button
               type="submit"
@@ -190,6 +206,25 @@ export default function TrackingPageClient() {
                   </p>
                 </div>
               </div>
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#012255]/10 bg-white p-4 shadow-sm">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF6FC] text-[#012255]">
+                    <Headphones className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div className="leading-tight">
+                    <p className="text-sm font-bold text-[#012255]">Need help with this shipment?</p>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      24/7 customs, rerouting &amp; delay escalation desk
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href="/contact"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#012255] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#0B45BF]"
+                >
+                  Contact Ops <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
 
             {/* Right Milestone Timeline */}
@@ -198,7 +233,8 @@ export default function TrackingPageClient() {
                 Verified Route Milestones
               </h3>
               <p className="mt-1 text-xs text-slate-500">
-                Synchronized from port AIS feeds, customs EDI filings, and IoT seal telemetry.
+                Sample demo telemetry synchronized with simulated AIS, customs EDI, and IoT seal
+                events.
               </p>
 
               <ol className="mt-7 space-y-6">

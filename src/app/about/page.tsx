@@ -7,6 +7,9 @@ import {
   ShieldCheck,
   Globe2,
   Building2,
+  Plane,
+  Lock,
+  CheckCircle2,
 } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import TestimonialsCarousel from '@/components/TestimonialsCarousel';
@@ -22,28 +25,44 @@ export const metadata: Metadata = buildPageMetadata({
 
 const CERTIFICATIONS = [
   {
+    index: '01',
     code: 'IATA',
     title: 'Air Cargo Accredited',
     desc: 'Direct priority air-freight contracts and certified dangerous goods handling worldwide.',
+    scope: 'Priority Air & DG Handling',
     accent: '#FF9500',
+    tint: 'bg-[#FF9500]/12',
+    icon: Plane,
   },
   {
+    index: '02',
     code: 'FIATA',
     title: 'Global Forwarder Member',
     desc: 'Standardized multimodal bills of lading and international trade compliance coverage.',
+    scope: 'Multimodal Bills of Lading',
     accent: '#7B61FF',
+    tint: 'bg-[#7B61FF]/12',
+    icon: Globe2,
   },
   {
+    index: '03',
     code: 'AEO',
     title: 'Authorized Economic Operator',
     desc: 'Trusted-trader customs status enabling faster green-lane inspections at EU & APAC ports.',
+    scope: 'EU & APAC Green-Lane Status',
     accent: '#2ECC87',
+    tint: 'bg-[#2ECC87]/12',
+    icon: ShieldCheck,
   },
   {
+    index: '04',
     code: 'ISO 28000',
     title: 'Supply Chain Security',
     desc: 'Audited warehouse sealing, GPS container verification, and cold-chain risk management.',
+    scope: 'Audited End-to-End Security',
     accent: '#0B45BF',
+    tint: 'bg-[#0B45BF]/10',
+    icon: Lock,
   },
 ];
 
@@ -125,39 +144,102 @@ export default function AboutPage() {
       </section>
 
       {/* Full-Bleed Accreditations & Compliance */}
-      <section className="w-full bg-white py-20 lg:py-24">
+      <section id="compliance" className="w-full scroll-mt-20 bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-[1600px] px-6 sm:px-10 lg:px-14">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B45BF]">
-              <Award className="h-4 w-4" /> Compliance &amp; Standards
-            </span>
-            <h2 className="mt-2 font-display text-4xl uppercase leading-[0.95] tracking-tight text-[#012255] sm:text-5xl">
-              CERTIFIED FOR COMPLEX GLOBAL TRADE
-            </h2>
+          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B45BF]">
+                <Award className="h-4 w-4" /> Compliance &amp; Standards
+              </span>
+              <h2 className="mt-2 font-display text-4xl uppercase leading-[0.95] tracking-tight text-[#012255] sm:text-5xl">
+                CERTIFIED FOR COMPLEX GLOBAL TRADE
+              </h2>
+            </div>
+
+            <div className="flex flex-col items-start gap-2.5 lg:items-end lg:text-right">
+              <p className="max-w-md text-sm leading-relaxed text-slate-600">
+                Every lane, warehouse, and bonded clearance desk operates under independently
+                audited international freight and security standards.
+              </p>
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#EEF6FC] px-3.5 py-1.5 text-xs font-bold text-[#012255]">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#2ECC87]" aria-hidden="true" />
+                Independently Audited · Active Globally
+              </span>
+            </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {CERTIFICATIONS.map((c) => (
-              <div
-                key={c.code}
-                className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-6 transition hover:bg-white hover:shadow-md"
-              >
-                <div
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold text-white"
-                  style={{ backgroundColor: c.accent }}
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {CERTIFICATIONS.map((c) => {
+              const Icon = c.icon;
+              return (
+                <article
+                  key={c.code}
+                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(1,34,85,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#012255]/20 hover:shadow-[0_20px_50px_rgba(1,34,85,0.10)]"
                 >
-                  <ShieldCheck className="h-3.5 w-3.5" /> {c.code}
-                </div>
-                <h3 className="mt-4 font-sans text-lg font-bold text-[#012255]">{c.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{c.desc}</p>
-              </div>
-            ))}
+                  {/* Accent Top Bar */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-1.5 transition-all duration-300 group-hover:h-2"
+                    style={{ backgroundColor: c.accent }}
+                  />
+
+                  <div>
+                    {/* Top Row: Icon + Subtle Index */}
+                    <div className="flex items-start justify-between gap-3 pt-1">
+                      <div
+                        className={`flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105 ${c.tint}`}
+                        style={{ color: c.accent }}
+                      >
+                        <Icon className="h-6 w-6" aria-hidden="true" />
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className="select-none font-display text-4xl leading-none text-slate-200/90 transition-colors duration-300 group-hover:text-slate-300"
+                      >
+                        {c.index}
+                      </span>
+                    </div>
+
+                    {/* Certification Code & Title */}
+                    <p
+                      className="mt-6 font-display text-3xl uppercase leading-none tracking-tight"
+                      style={{ color: c.accent }}
+                    >
+                      {c.code}
+                    </p>
+                    <h3 className="mt-2 font-sans text-lg font-extrabold leading-snug text-[#012255]">
+                      {c.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{c.desc}</p>
+                  </div>
+
+                  {/* Verified Scope Footer */}
+                  <div className="mt-6 flex items-center justify-between gap-2 border-t border-dashed border-slate-200 pt-4">
+                    <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#012255]/80">
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: c.accent }}
+                      />
+                      {c.scope}
+                    </span>
+                    <CheckCircle2
+                      className="h-4 w-4 shrink-0 text-[#2ECC87]"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Full-Bleed Regional Hubs Directory */}
-      <section className="w-full border-t border-slate-200/80 bg-[#F0F7FC] py-20 lg:py-24">
+      <section
+        id="hubs"
+        className="w-full scroll-mt-20 border-t border-slate-200/80 bg-[#F0F7FC] py-20 lg:py-24"
+      >
         <div className="mx-auto max-w-[1600px] px-6 sm:px-10 lg:px-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>

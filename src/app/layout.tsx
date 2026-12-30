@@ -5,8 +5,10 @@ import Footer from '@/components/Footer';
 import {
   OG_IMAGE,
   SITE_DESCRIPTION,
+  SITE_EMAIL,
   SITE_KEYWORDS,
   SITE_NAME,
+  SITE_PHONE,
   SITE_TITLE_DEFAULT,
   SITE_URL,
 } from '@/lib/site';
@@ -92,9 +94,46 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/icon-512.png`,
+    description: SITE_DESCRIPTION,
+    email: SITE_EMAIL,
+    telephone: SITE_PHONE,
+    areaServed: 'Worldwide',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: SITE_PHONE,
+      email: SITE_EMAIL,
+      contactType: 'customer service',
+      availableLanguage: ['English'],
+      hoursAvailable: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: [
+          'Monday',
+          'Tuesday',
+          'Wednesday',
+          'Thursday',
+          'Friday',
+          'Saturday',
+          'Sunday',
+        ],
+        opens: '00:00',
+        closes: '23:59',
+      },
+    },
+  };
+
   return (
     <html lang="en" className={`${anton.variable} ${plusJakartaSans.variable} scroll-smooth`}>
       <body className="font-sans antialiased bg-white text-[#012255] overflow-x-hidden">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <Navbar />
         <main className="w-full">{children}</main>
         <Footer />

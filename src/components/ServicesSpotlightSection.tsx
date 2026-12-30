@@ -56,7 +56,7 @@ export default function ServicesSpotlightSection() {
                 CHARTER AIR FREIGHT
               </h3>
               <Link
-                href="/services"
+                href="/contact?mode=air"
                 className="inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-2.5 text-sm font-bold text-[#012255] shadow-lg transition hover:bg-[#FFD22E] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD22E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#012255] sm:px-7 sm:py-3"
               >
                 Book a Shipment <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -97,8 +97,8 @@ export default function ServicesSpotlightSection() {
                 </p>
               </div>
               <Link
-                href="/services"
-                aria-label="Explore continental ocean freight"
+                href="/contact?mode=shipping"
+                aria-label="Request a continental ocean freight quote"
                 className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#012255] shadow-lg transition hover:scale-105 hover:bg-[#FFD22E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD22E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#012255]"
               >
                 <ArrowUpRight

@@ -28,7 +28,7 @@ export default function TrustBookingSection() {
 
             {/* Speech Bubble with subtle tail */}
             <div className="relative mt-5 inline-block rounded-xl border border-slate-200/80 bg-[#F8FAFC] px-4 py-2.5 text-[13px] font-medium text-[#012255]">
-              Hello sir, How can I help you?
+              How can we move your cargo today?
               <span
                 aria-hidden="true"
                 className="absolute -bottom-1.5 left-5 h-3 w-3 rotate-45 border-b border-r border-slate-200/80 bg-[#F8FAFC]"
@@ -39,19 +39,19 @@ export default function TrustBookingSection() {
               href="/contact"
               className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-[#C2EBFC] px-4 py-3 text-sm font-bold text-[#012255] transition hover:bg-[#012255] hover:text-white"
             >
-              <Phone className="h-4 w-4" aria-hidden="true" /> Call and Book Cargo
+              <Phone className="h-4 w-4" aria-hidden="true" /> Book a Freight Desk Call
             </Link>
 
             <p className="mt-4 flex items-center gap-2 text-xs font-semibold text-[#012255]/85">
               <ShieldCheck className="h-4 w-4 shrink-0 fill-[#012255] text-white" aria-hidden="true" />
-              Trusted by 60,000+ people
+              Trusted by 60,000+ global shippers
             </p>
           </div>
 
           {/* Center Wide Headline & Open Social Proof Stack (NO cramped pill box!) */}
           <div className="flex flex-col items-center px-2 py-4 text-center">
             <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#012255]">
-              <Truck className="h-4 w-4 text-[#012255]" aria-hidden="true" /> Dropping on Home
+              <Truck className="h-4 w-4 text-[#012255]" aria-hidden="true" /> Door-to-Door Global Freight
             </span>
 
             <h2 className="mt-4 font-display text-[clamp(2.2rem,3.6vw,3.35rem)] uppercase leading-[1.12] tracking-[0.005em] text-[#012255]">
@@ -76,7 +76,7 @@ export default function TrustBookingSection() {
 
               <div className="text-left leading-tight">
                 <p className="font-sans text-2xl font-extrabold text-[#012255]">20K+</p>
-                <p className="text-xs font-semibold text-[#012255]/75">Monthly User</p>
+                <p className="text-xs font-semibold text-[#012255]/75">Active Shippers</p>
               </div>
             </div>
           </div>

@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight, Clock, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Clock, ShieldCheck, Route } from 'lucide-react';
 import { FREIGHT_MODES, type FreightModeId } from '@/data/logistics-data';
 
 export default function FreightModesAccordion() {
@@ -79,6 +80,30 @@ export default function FreightModesAccordion() {
                         <span className="inline-flex items-center rounded-full bg-[#012255] px-3.5 py-1.5 text-white">
                           {mode.capacity}
                         </span>
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#012255]/15 pt-3.5">
+                        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#012255]/85">
+                          <Route className="h-3.5 w-3.5 shrink-0 text-[#012255]" aria-hidden="true" />
+                          <span className="text-[#012255]/65">Key Corridors:</span>
+                          {mode.corridors.map((corridor) => (
+                            <span
+                              key={corridor}
+                              className="rounded-md bg-[#012255]/10 px-2 py-0.5 text-[11px] font-bold text-[#012255]"
+                            >
+                              {corridor}
+                            </span>
+                          ))}
+                        </div>
+
+                        <Link
+                          href={`/contact?mode=${mode.id}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#012255] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#0B45BF]"
+                        >
+                          Request {mode.title} Quote
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Link>
                       </div>
                     </div>
                   ) : (

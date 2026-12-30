@@ -40,7 +40,7 @@ export default function Footer() {
         <div className="flex flex-col justify-between gap-12 px-5 py-14 sm:px-8 lg:col-span-7 lg:border-r lg:border-white/10 lg:px-12 lg:py-16">
           <div>
             <h2 className="font-display text-3xl uppercase leading-[0.98] tracking-tight text-white sm:text-4xl lg:text-5xl">
-              SIGNUP TO RECEIVE OUR OFFER,
+              SIGN UP FOR FREIGHT RATES,
               <br />
               AND STAY UP TO DATE
             </h2>
@@ -152,27 +152,17 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-white/90">
-            <Link href="/about" className="inline-flex items-center gap-1.5 transition hover:text-white">
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-              </svg>
-              Instagram
+            <Link href="/about#compliance" className="transition hover:text-white">
+              Compliance &amp; ISO
             </Link>
-            <Link href="/about" className="inline-flex items-center gap-1.5 transition hover:text-white">
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect x="2" y="9" width="4" height="12" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
-              LinkedIn
+            <Link href="/about#hubs" className="transition hover:text-white">
+              Global Hubs
             </Link>
-            <Link href="/contact" className="inline-flex items-center gap-1.5 transition hover:text-white">
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-              Twitter
+            <Link href="/tracking" className="transition hover:text-white">
+              Live Tracking
+            </Link>
+            <Link href="/contact" className="transition hover:text-white">
+              24/7 Ops Desk
             </Link>
             <span className="text-white/75">© 2026 Movexa Global Freight Ltd.</span>
           </div>
