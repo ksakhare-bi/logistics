@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronDown, ArrowRight } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { BOOKING_PERIODS } from '@/data/logistics-data';
 
 type PeriodKey = keyof typeof BOOKING_PERIODS;
@@ -14,7 +14,7 @@ export default function BookingSummaryCard() {
   const data = BOOKING_PERIODS[period];
 
   return (
-    <div className="relative flex h-full flex-col justify-between rounded-2xl bg-[#DDF0FC] p-6 shadow-[0_18px_45px_rgba(1,34,85,0.08)]">
+    <div className="relative rounded-2xl bg-[#C2EBFC] p-6 shadow-[0_14px_40px_rgba(1,34,85,0.06)]">
       {/* Header Row */}
       <div className="flex items-center justify-between gap-2">
         <h3 className="font-display text-xl uppercase tracking-tight text-[#012255]">
@@ -64,34 +64,25 @@ export default function BookingSummaryCard() {
         </div>
       </div>
 
-      {/* Booking Rows */}
-      <div className="mt-4 space-y-3">
+      {/* Clean Flat Rows separated by Dashed Dividers (exact Movexa style) */}
+      <div className="mt-5 divide-y divide-dashed divide-[#012255]/15">
         {data.items.map((item) => (
-          <div
-            key={item.id}
-            className="flex items-start justify-between gap-3 rounded-xl bg-white/75 px-3.5 py-3 backdrop-blur-sm"
-          >
+          <div key={item.id} className="flex items-start justify-between gap-3 py-3.5 first:pt-0">
             <div className="min-w-0">
               <p className="truncate text-sm font-bold text-[#012255]">{item.title}</p>
-              <p className="mt-0.5 truncate text-[11px] font-medium text-slate-500">
-                {item.client}
+              <p className="mt-0.5 truncate text-xs font-medium text-[#012255]/65">
+                {item.client.split('·')[0].trim()}
               </p>
-              <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[#012255]/8 px-2 py-0.5 text-[10px] font-semibold text-[#012255]">
-                {item.mode} <ArrowRight className="h-2.5 w-2.5" /> {item.route}
-              </span>
             </div>
             <p className="shrink-0 text-sm font-extrabold text-[#012255]">{item.amount}</p>
           </div>
         ))}
       </div>
 
-      {/* Divider + Total */}
-      <div className="mt-4 flex items-center justify-between border-t border-[#012255]/15 pt-4">
-        <div>
-          <p className="text-xs font-semibold text-[#012255]/75">Total Shipment:</p>
-          <p className="text-[11px] font-medium text-[#0B45BF]">{data.shipmentsCount}</p>
-        </div>
-        <p className="font-sans text-xl font-extrabold tracking-tight text-[#012255]">
+      {/* Total Row */}
+      <div className="flex items-center justify-between border-t border-dashed border-[#012255]/20 pt-4">
+        <p className="text-sm font-bold text-[#012255]">Total Shipment:</p>
+        <p className="font-sans text-lg font-extrabold tracking-tight text-[#012255]">
           {data.total}
         </p>
       </div>
