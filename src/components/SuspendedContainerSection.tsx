@@ -4,24 +4,23 @@ import { ArrowUpRight } from 'lucide-react';
 
 export default function SuspendedContainerSection() {
   return (
-    <section className="relative w-full bg-white py-14 sm:py-16 lg:py-20">
+    <section className="relative w-full overflow-x-clip bg-white py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1600px] px-6 sm:px-10 lg:px-14">
-        {/* Shared inner bounds locked strictly to the exact width of LOGISTIC */}
         <div className="mx-auto w-full max-w-[1240px]">
-          {/* Monumental Bold Orange Display Word — generous line-height so O, G, S, C curves never clip */}
+          {/* Monumental Bold Orange Display Word */}
           <div className="w-full text-center">
             <h2
-              className="select-none font-sans text-[clamp(4rem,16.4vw,16.8rem)] font-extrabold uppercase leading-[1.02] tracking-[0.02em] text-[#FF9500]"
-              aria-label="Logistic"
+              className="select-none font-sans text-[clamp(4.2rem,16.8vw,16.1rem)] font-extrabold uppercase leading-[1.02] tracking-[0.04em] text-[#FF9500]"
+              aria-label="Movexa"
             >
-              LOGISTIC
+              MOVEXA
             </h2>
           </div>
 
-          {/* Lower Split locked strictly INSIDE the left edge of L and right edge of C */}
+          {/* Lower Split locked strictly inside M and A */}
           <div className="mt-4 grid grid-cols-1 items-center gap-8 lg:mt-2 lg:grid-cols-12 lg:gap-6">
-            {/* Left Copy & CTAs — flush with the left edge of L */}
-            <div className="lg:col-span-5 lg:pl-2">
+            {/* Left Copy & CTAs — flush with left edge of M */}
+            <div className="lg:col-span-5 lg:pl-1">
               <h3 className="font-sans text-4xl font-extrabold leading-[1.05] tracking-[-0.025em] text-[#111111] sm:text-5xl lg:text-[3.35rem]">
                 Deliver Packages
                 <br />
@@ -48,14 +47,14 @@ export default function SuspendedContainerSection() {
               </div>
             </div>
 
-            {/* Right Wide Orange Container — flush inside the right edge of C */}
+            {/* Right Wide Orange Container — flush inside right edge of A */}
             <div className="lg:col-span-7">
-              <div className="relative mx-auto aspect-[4/3] w-full max-w-[700px] lg:-mt-4 lg:ml-auto lg:mr-0">
+              <div className="relative mx-auto aspect-[4/3] w-full max-w-[720px] lg:-mt-4 lg:ml-auto lg:mr-0">
                 <Image
                   src="/images/container-suspended.jpg"
                   alt="Corrugated orange international shipping container stamped with white world map"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 700px"
+                  sizes="(max-width: 1024px) 100vw, 720px"
                   className="object-contain"
                 />
               </div>
