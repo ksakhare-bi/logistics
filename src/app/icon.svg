@@ -6,11 +6,9 @@
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="14" fill="url(#bg)"/>
-  <!-- Bold geometric M monogram -->
+  <!-- Centered bold geometric M monogram -->
   <path
-    d="M11 49V15h9.6L28.5 31.8 36.4 15H46v34h-9V30.6l-6.6 13.6h-3.8L20 30.6V49h-9Z"
+    d="M14 49V15h9.8L32 32.2 40.2 15H50v34h-9.2V30.4l-6.9 13.8h-3.8l-6.9-13.8V49H14Z"
     fill="#FFFFFF"
   />
-  <!-- Signal-yellow brand dot echoing the MOVEXA wordmark -->
-  <circle cx="51.5" cy="44" r="5" fill="#FFD22E"/>
 </svg>

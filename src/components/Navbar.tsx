@@ -48,10 +48,9 @@ export default function Navbar() {
         <div className="flex flex-1 items-center">
           <Link
             href="/"
-            className="flex items-center gap-2 font-display text-3xl uppercase tracking-tight text-white transition hover:opacity-90"
+            className="flex items-center font-display text-3xl uppercase tracking-tight text-white transition hover:opacity-90"
           >
             MOVEXA
-            <span className="h-2 w-2 rounded-full bg-[#FFD22E]" aria-hidden="true" />
           </Link>
         </div>
 
