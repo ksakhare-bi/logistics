@@ -25,12 +25,12 @@ export default function HeroSection() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 sm:px-10 lg:px-14">
-        <h1 className="max-w-5xl font-display text-[clamp(3.4rem,8.4vw,7.8rem)] uppercase leading-[0.89] tracking-[-0.015em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.35)]">
-          BRINGING THE WORLD
+        <h1 className="max-w-5xl font-display text-[2.75rem] uppercase leading-[0.99] tracking-[-0.018em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.35)] sm:text-[3.8rem] md:text-[4.6rem] lg:text-[5.25rem] xl:text-[5.75rem] 2xl:text-[6.25rem]">
+          MOVING YOUR CARGO
           <br />
-          CLOSER, ONE DELIVERY
+          OCEAN, AIR, AND RAIL
           <br />
-          AT A TIME
+          WORLDWIDE
         </h1>
 
         <div className="mt-12 flex flex-col justify-between gap-6 border-t border-white/15 pt-7 lg:flex-row lg:items-end">
