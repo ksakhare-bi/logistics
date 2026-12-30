@@ -178,17 +178,43 @@ export default function AboutPage() {
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {GLOBAL_HUBS.map((hub) => (
-              <div key={hub.id} className="rounded-2xl bg-white p-5 shadow-sm">
-                <div className="flex items-center justify-between">
-                  <span className="rounded bg-[#EEF6FC] px-2 py-0.5 text-[10px] font-bold text-[#0B45BF]">
+              <Link
+                key={hub.id}
+                href="/contact"
+                className="group relative flex min-h-[320px] flex-col justify-between overflow-hidden rounded-2xl bg-[#012255] p-5 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+              >
+                <Image
+                  src={hub.image}
+                  alt={`${hub.city}, ${hub.country} — ${hub.hours}`}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                  className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#011B44]/95 via-[#012255]/45 to-[#011B44]/20"
+                />
+
+                <div className="relative z-10 flex items-center justify-between gap-2">
+                  <span className="rounded-md bg-white/95 px-2.5 py-1 text-[10px] font-extrabold tracking-wider text-[#012255] shadow-sm">
                     {hub.portCode}
                   </span>
-                  <Building2 className="h-4 w-4 text-slate-400" />
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition group-hover:bg-[#FFD22E] group-hover:text-[#012255]">
+                    <Building2 className="h-4 w-4" aria-hidden="true" />
+                  </span>
                 </div>
-                <h3 className="mt-3 text-base font-bold text-[#012255]">{hub.city}</h3>
-                <p className="text-xs font-medium text-slate-500">{hub.country}</p>
-                <p className="mt-2 text-xs leading-snug text-slate-600">{hub.address}</p>
-              </div>
+
+                <div className="relative z-10">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#FFD22E]">
+                    {hub.hours}
+                  </p>
+                  <h3 className="mt-1 font-display text-2xl uppercase leading-none tracking-tight text-white">
+                    {hub.city}
+                  </h3>
+                  <p className="mt-1 text-xs font-semibold text-white/90">{hub.country}</p>
+                  <p className="mt-2 text-xs leading-snug text-white/75">{hub.address}</p>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
