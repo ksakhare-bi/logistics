@@ -49,8 +49,7 @@ export interface Testimonial {
   role: string;
   company: string;
   tagline: string;
-  initials: string;
-  accentBg: string;
+  avatar: string;
 }
 
 export interface GlobalHub {
@@ -313,8 +312,7 @@ export const TESTIMONIALS: Testimonial[] = [
     role: 'General Manager',
     company: 'Nordic Steel AB',
     tagline: 'Reliable global freight partner',
-    initials: 'ME',
-    accentBg: 'bg-[#012255] text-white',
+    avatar: '/images/avatar-martin.jpg',
   },
   {
     id: 't-2',
@@ -325,20 +323,18 @@ export const TESTIMONIALS: Testimonial[] = [
     role: 'VP Supply Chain',
     company: 'Harborline Motors',
     tagline: 'Accurate support, full dedication',
-    initials: 'JA',
-    accentBg: 'bg-[#FF9500] text-white',
+    avatar: '/images/avatar-james.jpg',
   },
   {
     id: 't-3',
     rating: '4.9',
     quote:
       'Exceptional 24/7 cold-chain oversight for time-sensitive pharma cargo. Every audit certificate and customs form arrived ahead of touch-down.',
-    name: 'Priya Ramanathan',
+    name: 'Hana Sato',
     role: 'Export Director',
     company: 'Zenith Medical',
     tagline: 'Seamless air & customs desk',
-    initials: 'PR',
-    accentBg: 'bg-[#7B61FF] text-white',
+    avatar: '/images/avatar-priya.jpg',
   },
   {
     id: 't-4',
@@ -349,8 +345,7 @@ export const TESTIMONIALS: Testimonial[] = [
     role: 'Operations Head',
     company: 'Atlantic Foods Group',
     tagline: 'Multimodal routing mastery',
-    initials: 'SM',
-    accentBg: 'bg-[#2ECC87] text-[#012255]',
+    avatar: '/images/avatar-sofia.jpg',
   },
 ];
 

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Truck, Phone, ShieldCheck } from 'lucide-react';
 import BookingSummaryCard from '@/components/BookingSummaryCard';
 
@@ -10,8 +11,14 @@ export default function TrustBookingSection() {
           {/* Left Compact White Support Card (exact Movexa proportions) */}
           <div className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_rgba(1,34,85,0.06)]">
             <div className="flex items-center gap-3.5">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#012255] text-sm font-extrabold text-white">
-                EB
+              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full ring-2 ring-[#EEF6FC]">
+                <Image
+                  src="/images/avatar-edward.jpg"
+                  alt="Edward Blake, Customer Support at Movexa"
+                  fill
+                  sizes="48px"
+                  className="object-cover"
+                />
               </div>
               <div>
                 <p className="text-[15px] font-bold leading-tight text-[#012255]">Edward Blake</p>
@@ -54,15 +61,15 @@ export default function TrustBookingSection() {
 
             <div className="mt-7 flex items-center gap-5">
               <div className="flex items-center gap-2">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-[#B91C1C] text-xs font-bold text-white shadow-sm">
-                  ME
-                </span>
-                <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-[#15803D] text-xs font-bold text-white shadow-sm">
-                  PR
-                </span>
-                <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-[#0B45BF] text-xs font-bold text-white shadow-sm">
-                  JA
-                </span>
+                <div className="relative h-11 w-11 overflow-hidden rounded-full border-2 border-white shadow-sm">
+                  <Image src="/images/avatar-martin.jpg" alt="Martin Edwards" fill sizes="44px" className="object-cover" />
+                </div>
+                <div className="relative h-11 w-11 overflow-hidden rounded-full border-2 border-white shadow-sm">
+                  <Image src="/images/avatar-priya.jpg" alt="Hana Sato" fill sizes="44px" className="object-cover" />
+                </div>
+                <div className="relative h-11 w-11 overflow-hidden rounded-full border-2 border-white shadow-sm">
+                  <Image src="/images/avatar-james.jpg" alt="James Atkinson" fill sizes="44px" className="object-cover" />
+                </div>
               </div>
 
               <span className="h-10 w-px bg-[#012255]/25" aria-hidden="true" />

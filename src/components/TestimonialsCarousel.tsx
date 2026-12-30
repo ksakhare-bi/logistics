@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { TESTIMONIALS } from '@/data/logistics-data';
 
@@ -63,17 +64,21 @@ export default function TestimonialsCarousel() {
                 </div>
               </div>
 
-              <p className="mt-5 text-[15px] leading-relaxed text-[#012255]/90">
+              <p className="mt-5 text-[15px] font-bold leading-relaxed text-[#012255]">
                 “{t.quote}”
               </p>
             </div>
 
             <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
               <div className="flex items-center gap-3">
-                <div
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${t.accentBg}`}
-                >
-                  {t.initials}
+                <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full ring-2 ring-[#EEF6FC]">
+                  <Image
+                    src={t.avatar}
+                    alt={`${t.name}, ${t.role} at ${t.company}`}
+                    fill
+                    sizes="44px"
+                    className="object-cover"
+                  />
                 </div>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-bold text-[#012255]">{t.name}</p>
